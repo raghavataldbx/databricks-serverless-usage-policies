@@ -82,13 +82,13 @@ Use the policy ID from `terraform output policy_ids` (or read it from the job's 
 
 ```hcl
 resource "databricks_job" "orders" {
-  name             = "orders-nightly"
-  budget_policy_id = "<policy-id-from-terraform-output-policy_ids>"
+  name            = "orders-nightly"
+  usage_policy_id = "<policy-id-from-terraform-output-policy_ids>"
   # ...
 }
 ```
 
-The provider docs for `databricks_job` and `databricks_pipeline` (checked 2026-12) name the argument `budget_policy_id`. The brief for this repo also mentions `usage_policy_id`, but the docs checked do not list it. Confirm the name against the provider version you pin before you rely on it.
+`databricks_job` and `databricks_pipeline` accept both `usage_policy_id` and the older `budget_policy_id` (both present in the provider schema of v1.146). Prefer `usage_policy_id`, and set only one of them.
 
 ## Import existing objects
 
@@ -157,7 +157,6 @@ ORDER BY dbus DESC;
 ## Not verified in this repo
 
 - The exact import ID for `databricks_access_control_rule_set` (inferred from the provider's default importer behaviour, not run against an account).
-- The `usage_policy_id` argument name on jobs and pipelines (the docs checked name `budget_policy_id`).
 - The serverless SKU filter in the SQL examples.
 - Manager-role grants and whether they get usage applied.
 - Group membership overlap (not visible to the guard).
